@@ -24,3 +24,9 @@ Images: site/images/ holds placeholder illustrations (land-1..3, house-1..3). Re
 
 Reviews: signed-in visitors submit reviews; they stay hidden until you click Approve in the admin Reviews tab. (Re-publish firestore.rules after updating.)
 Theme: warm cream and dark-brown palette with a light/dark toggle (saved in the browser) on both the site and the admin.
+
+## Deploying (GitHub + Vercel)
+- The repo root must be this folder (the one containing site/, admin/ and vercel.json), not a parent folder.
+- vercel.json tells Vercel to publish only site/, so the admin is never served. .gitignore also keeps admin/ out of GitHub; it stays on your computer.
+- Alternative: in Vercel > Project Settings > General > Root Directory, set `site`.
+- Firebase Console > Authentication > Settings > Authorized domains: add your Vercel domain (e.g. 7gates.vercel.app) or Google/email sign-in will fail on the live site.
