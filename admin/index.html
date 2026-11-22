@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>7GATES admin</title><link rel="icon" href="../site/images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--paper:#FFF7F1;--ink:#2D1B12;--mute:#5A3E30;--line:#DEC7BA;--teal:#7A4A33;--panel:#F9F3EE;--btn:#2D1B12;--btnink:#fff}
+:root[data-theme=dark]{--paper:#1A110C;--ink:#F3E6DC;--mute:#CDB5A5;--line:#3E2D24;--teal:#E8C9B4;--panel:#2E2019;--btn:#DEC7BA;--btnink:#2D1B12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.5 Montserrat,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:20px;margin:0;font-weight:600}h2{font-size:16px;margin:0 0 12px}
+button{font:inherit;cursor:pointer}.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:8px;padding:9px 16px;font-weight:500}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.del{background:none;color:#a33;border:0;padding:4px 8px}
+input,select,textarea{font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin-bottom:20px}.tab{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 16px;color:var(--mute)}
+.tab[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form .full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:13px}
+.msg{color:var(--teal);min-height:20px;margin:8px 0 0}.gate{max-width:380px;margin:12vh auto;text-align:center}.gate .btn{width:100%;margin-bottom:10px}
+[hidden]{display:none!important}.stat{display:flex;gap:28px;margin-bottom:20px}.stat b{font-size:26px;display:block}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <h1>Admin sign in</h1><p class="msg" style="color:var(--mute)">Use the admin account listed in your Firestore rules.</p>
+  <button class="btn" id="google">Continue with Google</button>
+  <input id="e" type="email" placeholder="Email" style="margin-bottom:8px"><input id="p" type="password" placeholder="Password" style="margin-bottom:10px">
+  <button class="btn ghost" id="email" style="color:var(--ink)">Sign in with email</button><p class="msg" id="gmsg" role="status"></p>
+</div>
+<div class="wrap" id="app" hidden>
+  <header><h1>7GATES dashboard</h1><div><button class="btn ghost" id="theme" style="margin-right:8px" aria-label="Switch light or dark theme">Theme</button><span id="me" style="color:var(--mute);margin-right:12px"></span><button class="btn ghost" id="out">Sign out</button></div></header>
+  <div class="stat"><div><b id="n1">0</b>Listings</div><div><b id="n2">0</b>New inquiries</div></div>
+  <div class="tabs"><button class="tab" data-v="l" aria-pressed="true">Listings</button><button class="tab" data-v="i" aria-pressed="false">Inquiries</button><button class="tab" data-v="r" aria-pressed="false">Reviews</button></div>
+
+  <div id="vl">
+    <div class="panel"><h2 id="ftitle">Add listing</h2>
+      <form class="form" id="lf">
+        <input id="title" placeholder="Title" class="full" required>
+        <select id="type"><option value="land">Land</option><option value="house">House</option></select>
+        <select id="status"><option value="active">Available</option><option value="sold">Sold</option></select>
+        <input id="price" placeholder="Price (e.g. KES 3,200,000)" required>
+        <input id="location" placeholder="Location" required>
+        <input id="size" placeholder="Size (e.g. 0.25 acre or 4 bed · 3 bath)">
+        <input id="imageUrl" placeholder="Image URL or path, e.g. images/house-2.svg (optional)" class="full">
+        <textarea id="desc" rows="3" placeholder="Description" class="full"></textarea>
+        <div class="full"><button class="btn">Save listing</button> <button type="button" class="btn ghost" id="cancel" hidden>Cancel edit</button></div>
+      </form><p class="msg" id="lmsg" role="status"></p></div>
+    <div class="panel" style="overflow:auto"><table><thead><tr><th>Title</th><th>Type</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody id="lt"></tbody></table></div>
+  </div>
+
+  <div id="vi" hidden><div class="panel" style="overflow:auto"><table><thead><tr><th>From</th><th>Listing</th><th>Message</th><th></th></tr></thead><tbody id="it"></tbody></table></div></div>
+<div id="vr" hidden><div class="panel" style="overflow:auto"><table><thead><tr><th>Reviewer</th><th>Rating</th><th>Review</th><th>Status</th><th></th></tr></thead><tbody id="rt"></tbody></table></div></div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,addDoc,setDoc,updateDoc,deleteDoc,doc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "../site/firebase-config.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let L=[],I=[],R=[],editing=null;
+$("theme").onclick=()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+const F=["title","type","status","price","location","size","imageUrl","desc"];
+
+onAuthStateChanged(auth,async u=>{
+  $("gate").hidden=!!u;$("app").hidden=!u;if(!u)return;$("me").textContent=u.email;
+  try{await refresh();}catch(e){$("app").hidden=true;$("gate").hidden=false;$("gmsg").textContent="This account isn’t an admin in your Firestore rules.";signOut(auth);}
+});
+$("google").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>$("gmsg").textContent="Google sign-in didn’t complete.");
+$("email").onclick=()=>signInWithEmailAndPassword(auth,$("e").value,$("p").value).catch(()=>$("gmsg").textContent="Wrong email or password.");
+$("out").onclick=()=>signOut(auth);
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===t));$("vl").hidden=t.dataset.v!=="l";$("vi").hidden=t.dataset.v!=="i";$("vr").hidden=t.dataset.v!=="r";});
+
+async function refresh(){
+  const [a,b,c]=await Promise.all([getDocs(collection(db,"listings")),getDocs(collection(db,"inquiries")),getDocs(collection(db,"reviews"))]);
+  L=a.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+  I=b.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+  R=c.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+  $("rt").innerHTML=R.length?R.map(r=>`<tr><td>${esc(r.name)}</td><td>${"★".repeat(+r.rating||0)}</td><td>${esc(r.text)}</td><td>${r.approved?"Published":"Pending"}</td><td><button class="btn del" style="color:var(--teal)" data-a="${r.id}">${r.approved?"Hide":"Approve"}</button><button class="btn del" data-r="${r.id}">Delete</button></td></tr>`).join(""):`<tr><td colspan="5">No reviews yet.</td></tr>`;
+  $("n1").textContent=L.length;$("n2").textContent=I.filter(i=>!i.handled).length;
+  $("lt").innerHTML=L.length?L.map(l=>`<tr><td>${esc(l.title)}<br><small>${esc(l.location)}</small></td><td>${esc(l.type)}</td><td>${esc(l.price)}</td><td>${l.status==="sold"?"Sold":"Available"}</td><td><button class="btn del" style="color:var(--teal)" data-e="${l.id}">Edit</button><button class="btn del" data-d="${l.id}">Delete</button></td></tr>`).join(""):`<tr><td colspan="5">No listings yet. Add your first one above.</td></tr>`;
+  $("it").innerHTML=I.length?I.map(i=>`<tr style="${i.handled?"opacity:.5":""}"><td>${esc(i.name)}<br><small>${esc(i.email)} ${esc(i.phone)}</small></td><td>${esc(i.listingTitle)}</td><td>${esc(i.message)}</td><td><button class="btn del" style="color:var(--teal)" data-h="${i.id}">${i.handled?"Reopen":"Mark handled"}</button><button class="btn del" data-x="${i.id}">Delete</button></td></tr>`).join(""):`<tr><td colspan="4">No inquiries yet.</td></tr>`;
+}
+$("lf").onsubmit=async e=>{e.preventDefault();const d={};F.forEach(k=>d[k]=$(k).value);
+  try{if(editing)await updateDoc(doc(db,"listings",editing),d);else await addDoc(collection(db,"listings"),{...d,createdAt:serverTimestamp()});
+    $("lmsg").textContent="Saved.";reset();await refresh();}catch(err){$("lmsg").textContent="Couldn’t save. Check your Firestore rules.";}};
+function reset(){editing=null;$("lf").reset();$("ftitle").textContent="Add listing";$("cancel").hidden=true;}
+$("cancel").onclick=reset;
+document.addEventListener("click",async e=>{const t=e.target;
+  if(t.dataset.e){const l=L.find(x=>x.id===t.dataset.e);editing=l.id;F.forEach(k=>$(k).value=l[k]??"");$("ftitle").textContent="Edit listing";$("cancel").hidden=false;scrollTo(0,0);}
+  if(t.dataset.d&&confirm("Delete this listing?")){await deleteDoc(doc(db,"listings",t.dataset.d));refresh();}
+  if(t.dataset.x&&confirm("Delete this inquiry?")){await deleteDoc(doc(db,"inquiries",t.dataset.x));refresh();}
+  if(t.dataset.a){const r=R.find(x=>x.id===t.dataset.a);await updateDoc(doc(db,"reviews",r.id),{approved:!r.approved});refresh();}
+  if(t.dataset.r&&confirm("Delete this review?")){await deleteDoc(doc(db,"reviews",t.dataset.r));refresh();}
+  if(t.dataset.h){const i=I.find(x=>x.id===t.dataset.h);await updateDoc(doc(db,"inquiries",i.id),{handled:!i.handled});refresh();}
+});
+</script>
+</body>
+</html>

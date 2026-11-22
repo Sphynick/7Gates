@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Put your admin Google account email here (Google sign-in recommended for admins)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['YOU@EXAMPLE.COM'];
+    }
+    match /listings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /inquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','message','listingId','listingTitle','createdAt','handled'])
+        && request.resource.data.message.size() < 2000;
+      allow read, update, delete: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name','rating','text','uid','approved','createdAt'])
+        && request.resource.data.approved == false
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.rating in [1,2,3,4,5]
+        && request.resource.data.text.size() < 1000;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

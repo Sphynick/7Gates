@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7GATES: land and homes</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#FFF7F1;--card:#DEC7BA;--ink:#2D1B12;--mute:#5A3E30;--field:#F9F3EE;--btn:#2D1B12;--btnink:#fff;--star:#B9772E;--sh:0 10px 28px rgba(45,27,18,.13)}
+:root[data-theme=dark]{--bg:#1A110C;--card:#2E2019;--ink:#F3E6DC;--mute:#CDB5A5;--field:#3E2D24;--btn:#DEC7BA;--btnink:#2D1B12;--star:#E0A458;--sh:0 10px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;transition:background .2s,color .2s}
+a{color:inherit}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.12}
+h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--mute);font-weight:600;max-width:60ch;margin:0 auto 40px}
+section{padding:64px 0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-block}
+.btn.sm{padding:9px 18px;font-size:14px}
+.ic{background:none;border:0;color:var(--ink);padding:6px;display:grid;place-items:center}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:34px;font-weight:700}nav a{text-decoration:none}
+.right{display:flex;align-items:center;gap:12px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 0 72px}
+.hero h1{font-size:clamp(44px,7vw,80px);margin-bottom:24px}
+.hero p{color:var(--mute);font-weight:600;max-width:44ch;margin:0 0 32px}
+.hero img,.about img{width:100%;border-radius:28px;display:block;box-shadow:var(--sh)}
+.bar{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:26px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:18px;margin-top:-30px;position:relative}
+input,textarea,select{font:inherit;font-weight:600;color:var(--ink);background:var(--field);border:0;border-radius:10px;padding:14px 16px;width:100%}
+input::placeholder,textarea::placeholder{color:var(--mute)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{text-align:left}.about p{color:var(--mute);font-weight:600}
+.stats{display:flex;gap:44px;margin-top:28px}.stats b{font-size:40px;font-weight:800;display:block;line-height:1.1}.stats span{color:var(--mute);font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.lcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.lcard .ph{aspect-ratio:4/3;background:center/cover}
+.lcard .b{padding:18px 20px 20px}.lcard h3{font-size:18px;display:flex;gap:8px;align-items:center}.lcard h3 svg{width:18px;height:18px;flex:none;fill:currentColor}
+.lcard .m{color:var(--mute);font-size:14px;font-weight:600;margin:6px 0 14px}
+.lcard .f{display:flex;justify-content:space-between;align-items:center}.lcard .p{font-weight:800;font-size:18px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.why div{background:var(--card);border-radius:20px;padding:26px;box-shadow:var(--sh)}
+.why i{display:grid;place-items:center;width:52px;height:52px;background:var(--field);border-radius:12px;margin-bottom:16px}.why svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why h3{font-size:18px;margin-bottom:6px}.why p{margin:0;color:var(--mute);font-size:14px;font-weight:600}
+.rev{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--sh)}.rev .s{color:var(--star);letter-spacing:2px;font-size:18px}.rev p{margin:10px 0 14px}.rev b{font-weight:700}
+.center{text-align:center;margin-top:32px}
+.help{text-align:center}.help ul{list-style:none;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;padding:0;margin:0 0 32px;font-weight:700}.help a{text-decoration:none}
+.help form{display:flex;gap:14px;max-width:620px;margin:0 auto;flex-wrap:wrap}.help input{flex:1 1 260px;background:var(--card);box-shadow:var(--sh)}
+footer{background:var(--card);margin-top:40px;padding:56px 0 40px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}.fg h4{margin:0 0 16px;font-size:18px;font-weight:800}.fg a{display:block;text-decoration:none;font-weight:600;color:var(--mute);margin-bottom:12px}.fg a:hover{color:var(--ink)}.fg p{color:var(--mute);font-weight:700;max-width:26ch}
+.copy{margin-top:32px;color:var(--mute);font-size:14px;font-weight:600}
+.wa{position:fixed;right:20px;bottom:20px;z-index:5;background:var(--btn);color:var(--btnink);border-radius:99px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:var(--sh)}
+.empty{color:var(--mute);grid-column:1/-1;text-align:center}
+dialog{border:0;border-radius:20px;padding:28px;width:min(420px,92vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(26,17,12,.55)}
+dialog h2{font-size:26px;text-align:left}dialog form{display:grid;gap:10px;margin-top:14px}
+.msg{font-size:14px;min-height:20px;margin:0;font-weight:600}.link{background:none;border:0;color:var(--ink);padding:0;text-decoration:underline;font-weight:700}
+.x{float:right;background:none;border:0;font-size:24px;color:var(--ink);line-height:1}.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.bar{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top" id="brand">7GATES</a>
+  <nav><a href="#top">Home</a><a href="#listings">Listings</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <div class="right">
+    <button class="ic" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" id="tico"></svg></button>
+    <span id="who"></span>
+    <button class="ic" id="acct" aria-label="Sign in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+    <button class="btn sm" id="signup">Sign up</button>
+  </div>
+</header>
+<div class="hero" id="top">
+  <div><h1>Find Your Land or Dream Home</h1><p>Browse verified plots and houses, and talk to a broker who knows the ground. We reply within a day.</p><a class="btn" href="#listings">Browse listings</a></div>
+  <img src="images/house-1.svg" alt="Illustration of a modern house on a hill">
+</div>
+<form class="bar" id="sform">
+  <input id="q" placeholder="Location" aria-label="Location">
+  <select id="ty" aria-label="Type"><option value="all">Type: all</option><option value="land">Land</option><option value="house">House</option></select>
+  <select id="pr" aria-label="Price range"><option value="0-0">Price: any</option><option value="0-5000000">Under 5M</option><option value="5000000-15000000">5M to 15M</option><option value="15000000-0">Over 15M</option></select>
+  <button class="btn">Search</button>
+</form>
+
+<section class="about"><img src="images/land-1.svg" alt="Illustration of a surveyed plot of land">
+  <div><h2>We Help You To Find Your Dream Home</h2><p>From open plots to finished family homes, we guide you through viewings, titles and paperwork until the keys are yours.</p>
+    <div class="stats"><div><b id="s1">0</b><span>Properties listed</span></div><div><b id="s2">0</b><span>Client reviews</span></div><div><b id="s3">-</b><span>Average rating</span></div></div></div>
+</section>
+
+<section id="listings"><h2>Our Popular Listings</h2><p class="sub">Land and houses available now.</p><div class="grid" id="grid"></div></section>
+
+<section><h2>Why Choose Us</h2><p class="sub">Expertise, honesty and personal service on every deal.</p>
+<div class="why">
+<div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Expert Guidance</h3><p>Local knowledge of every area we list, for a smooth buying experience.</p></div>
+<div><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M15 19l6-6 2 2-6 6h-2z"/></svg></i><h3>Personal Service</h3><p>We adapt to your budget and plans, so your search stays stress-free.</p></div>
+<div><i><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 11h6M9 15h6"/></svg></i><h3>Transparent Process</h3><p>Clear title checks and paperwork, with no hidden steps or fees.</p></div>
+<div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><h3>Responsive Support</h3><p>Reach us on WhatsApp or by phone and get a quick, real answer.</p></div>
+</div></section>
+
+<section id="reviews"><h2>What Our Clients Say</h2><p class="sub">Reviews from people who bought or sold with us.</p>
+<div class="grid" id="rgrid"></div><div class="center"><button class="btn" id="wr">Write a review</button></div></section>
+
+<section class="help" id="contact"><h2>Do You Have Any Questions?<br>Get Help From Us</h2><p class="sub"></p>
+<ul><li><a id="wa2" href="#" target="_blank" rel="noopener">Chat live on WhatsApp</a></li><li><a id="tel" href="#">Call us</a></li></ul>
+<form id="hform"><input id="hemail" type="email" placeholder="Enter your email address..." aria-label="Email address" required><button class="btn">Submit</button></form><p class="msg" id="hmsg" role="status"></p></section>
+</div>
+
+<footer><div class="wrap"><div class="fg">
+  <div><div class="logo" id="flogo">7GATES</div><p>Bringing you closer to your land or home, one viewing at a time.</p></div>
+  <div><h4>Explore</h4><a href="#listings">Listings</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+  <div><h4>Support</h4><a id="wa3" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="tel2" href="#">Call us</a></div>
+  <div><h4>Our Social</h4><div id="soc"></div></div>
+</div><div class="copy" id="copy"></div></div></footer>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+
+<dialog id="auth"><button class="x" data-close aria-label="Close">×</button><h2 id="atitle">Sign in</h2>
+  <form id="aform"><button type="button" class="btn ghost" id="google">Continue with Google</button>
+    <input id="aemail" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="apass" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+    <button class="btn" id="asubmit">Sign in with email</button><p class="msg" id="amsg" role="status"></p>
+    <p class="msg"><span id="aalt">New here?</span> <button type="button" class="link" id="atoggle">Create an account</button></p></form></dialog>
+<dialog id="inq"><button class="x" data-close aria-label="Close">×</button><h2 id="ititle">Send an inquiry</h2>
+  <form id="iform"><input id="iname" placeholder="Your name" required><input id="iemail" type="email" placeholder="Email" required><input id="iphone" type="tel" placeholder="Phone (optional)">
+    <textarea id="imsg" rows="4" placeholder="What would you like to know?" required></textarea><button class="btn">Send inquiry</button>
+    <a class="link" id="iwa" href="#" target="_blank" rel="noopener">Or chat on WhatsApp</a><p class="msg" id="imsgout" role="status"></p></form></dialog>
+<dialog id="rev"><button class="x" data-close aria-label="Close">×</button><h2>Write a review</h2>
+  <form id="rform"><input id="rname" placeholder="Your name" required>
+    <select id="rate" aria-label="Rating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select>
+    <textarea id="rtext" rows="4" maxlength="900" placeholder="Tell us about your experience" required></textarea><button class="btn">Submit review</button><p class="msg" id="rmsg" role="status"></p></form></dialog>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,addDoc,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig,brand,social} from "./firebase-config.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const demo=firebaseConfig.apiKey.startsWith("YOUR");
+let auth,db,all=[],revs=[],F={t:"all",q:"",lo:0,hi:0},current=null,signup=false;
+
+// theme
+const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',moon='<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
+const paint=()=>{$("tico").innerHTML=document.documentElement.dataset.theme==="dark"?sun:moon};paint();
+$("theme").onclick=()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}paint();};
+
+// brand, contact, social
+const digits=(social.WhatsApp.match(/\d+/g)||[]).join("");
+const waLink=t=>social.WhatsApp+(social.WhatsApp.includes("?")?"&":"?")+"text="+encodeURIComponent(t);
+$("brand").textContent=$("flogo").textContent=brand.name;document.title=brand.name+": land and homes";
+["wa","wa2","wa3"].forEach(i=>$(i).href=waLink("Hi "+brand.name+", I’d like to ask about your land and homes."));
+["tel","tel2"].forEach(i=>{$(i).href="tel:"+brand.phone.replace(/\s/g,"");$(i).textContent="Call "+brand.phone;});
+$("copy").textContent="© "+new Date().getFullYear()+" "+brand.name;
+$("soc").innerHTML=Object.entries(social).map(([n,u])=>`<a href="${esc(u||"#")}" target="_blank" rel="noopener">${n}</a>`).join("");
+
+const samples=[{id:"s1",title:"Quarter-acre plot near the highway",type:"land",price:"KES 3,200,000",location:"Kitengela",size:"0.25 acre",imageUrl:"images/land-1.svg"},
+ {id:"s2",title:"Four-bedroom family home",type:"house",price:"KES 18,500,000",location:"Runda, Nairobi",size:"4 bed · 3 bath",imageUrl:"images/house-1.svg"},
+ {id:"s3",title:"Five acres, fenced, with borehole",type:"land",price:"KES 12,000,000",location:"Isinya",size:"5 acres",imageUrl:"images/land-2.svg"}];
+const sampleRev=[{name:"Sample reviewer",rating:5,text:"Placeholder review shown until Firebase is connected."}];
+const num=s=>+String(s).replace(/\D/g,"")||0;
+const pin='<svg viewBox="0 0 24 24"><path d="M12 22s8-6.5 8-12a8 8 0 0 0-16 0c0 5.500 8 12 8 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
+
+function render(){
+  const q=F.q.toLowerCase(),rows=all.filter(l=>{const p=num(l.price);return l.status!=="sold"&&(F.t==="all"||l.type===F.t)&&(!q||(l.location+" "+l.title).toLowerCase().includes(q))&&(!F.lo||p>=F.lo)&&(!F.hi||p<=F.hi)});
+  $("grid").innerHTML=rows.length?rows.map(l=>`<article class="lcard"><div class="ph" style="background-image:url('${esc(l.imageUrl||(l.type==="land"?"images/land-3.svg":"images/house-2.svg"))}')"></div>
+   <div class="b"><h3>${pin}${esc(l.location)}</h3><div class="m">${esc(l.title)} · ${esc(l.size)}</div>
+   <div class="f"><button class="btn sm" data-id="${esc(l.id)}">Inquire</button><span class="p">${esc(l.price)}</span></div></div></article>`).join(""):`<p class="empty">No listings match yet. Try different filters.</p>`;
+  $("s1").textContent=all.filter(l=>l.status!=="sold").length;
+  $("rgrid").innerHTML=revs.length?revs.map(r=>`<div class="rev"><div class="s" aria-label="${+r.rating} out of 5">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${esc(r.text)}</p><b>${esc(r.name)}</b></div>`).join(""):`<p class="empty">No reviews yet. Be the first to share yours.</p>`;
+  $("s2").textContent=revs.length;$("s3").textContent=revs.length?(revs.reduce((a,r)=>a+r.rating,0)/revs.length).toFixed(1):"-";
+}
+async function load(){
+  if(demo){all=samples;revs=sampleRev;return render();}
+  const by=(a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
+  try{all=(await getDocs(collection(db,"listings"))).docs.map(d=>({id:d.id,...d.data()})).sort(by);}catch(e){all=[];}
+  try{revs=(await getDocs(query(collection(db,"reviews"),where("approved","==",true)))).docs.map(d=>({id:d.id,...d.data()})).sort(by);}catch(e){revs=[];}
+  render();
+}
+$("sform").onsubmit=e=>{e.preventDefault();const [lo,hi]=$("pr").value.split("-").map(Number);F={t:$("ty").value,q:$("q").value,lo,hi};render();$("listings").scrollIntoView();};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+$("grid").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;current=all.find(l=>l.id===b.dataset.id);
+  $("ititle").textContent="Ask about “"+current.title+"”";
+  if(auth?.currentUser){$("iemail").value=auth.currentUser.email||"";$("iname").value=auth.currentUser.displayName||"";}
+  $("iwa").href=waLink("Hi "+brand.name+", I’m interested in: "+current.title+" ("+current.location+")");$("imsgout").textContent="";$("inq").showModal();};
+async function send(d,out,ok){if(demo){out.textContent="Connect Firebase in firebase-config.js first.";return false;}
+  try{await addDoc(collection(db,"inquiries"),{phone:"",listingId:"",listingTitle:"",...d,createdAt:serverTimestamp(),handled:false});out.textContent=ok;return true;}
+  catch(e){out.textContent="Couldn’t send. Check your connection and try again.";return false;}}
+$("iform").onsubmit=async e=>{e.preventDefault();if(await send({name:$("iname").value,email:$("iemail").value,phone:$("iphone").value,message:$("imsg").value,listingId:current.id,listingTitle:current.title},$("imsgout"),"Sent. We’ll reply by email soon."))e.target.reset();};
+$("hform").onsubmit=async e=>{e.preventDefault();if(await send({name:"(email only)",email:$("hemail").value,message:"Please contact me."},$("hmsg"),"Thanks. We’ll be in touch soon."))e.target.reset();};
+
+// reviews
+$("wr").onclick=()=>{if(demo||!auth.currentUser){openAuth(false,"Sign in to write a review.");return;}$("rname").value=auth.currentUser.displayName||"";$("rmsg").textContent="";$("rev").showModal();};
+$("rform").onsubmit=async e=>{e.preventDefault();
+  try{await addDoc(collection(db,"reviews"),{name:$("rname").value,rating:+$("rate").value,text:$("rtext").value,uid:auth.currentUser.uid,approved:false,createdAt:serverTimestamp()});
+    $("rmsg").textContent="Thank you. Your review will appear once approved.";e.target.reset();}catch(err){$("rmsg").textContent="Couldn’t submit. Try again.";}};
+
+// auth
+function setMode(s){signup=s;$("atitle").textContent=s?"Sign up":"Sign in";$("asubmit").textContent=s?"Create account":"Sign in with email";$("aalt").textContent=s?"Have an account?":"New here?";$("atoggle").textContent=s?"Sign in":"Create an account";}
+function openAuth(s,m=""){setMode(s);$("amsg").textContent=demo?"Connect Firebase in firebase-config.js to enable sign-in.":m;$("auth").showModal();}
+$("acct").onclick=()=>auth?.currentUser?signOut(auth):openAuth(false);
+$("signup").onclick=()=>auth?.currentUser?signOut(auth):openAuth(true);
+$("atoggle").onclick=()=>setMode(!signup);
+$("google").onclick=async()=>{if(demo)return;try{await signInWithPopup(auth,new GoogleAuthProvider());$("auth").close();}catch(e){$("amsg").textContent="Google sign-in didn’t complete. Try again.";}};
+$("aform").onsubmit=async e=>{e.preventDefault();if(demo)return;
+  try{await (signup?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,$("aemail").value,$("apass").value);$("auth").close();}
+  catch(err){$("amsg").textContent=err.code==="auth/invalid-credential"?"Wrong email or password.":err.code==="auth/email-already-in-use"?"That email already has an account. Sign in instead.":"Couldn’t sign in. Check your details and try again.";}};
+if(!demo){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+  onAuthStateChanged(auth,u=>{$("who").textContent=u?(u.displayName||u.email):"";$("signup").textContent=u?"Sign out":"Sign up";$("acct").hidden=!!u;});}
+load();
+</script>
+</body>
+</html>
