@@ -719,8 +719,8 @@ dialog form { display: grid; gap: 12px; margin-top: 16px; }
 <script type="module">
 import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { collection, getDocs, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { brand, social } from "/site/firebase-config.js";
-import { auth, db, isConfigured, OperationType, handleFirestoreError, formatAuthError, attachedImages } from "/site/firebase-client.js";
+import { brand, social } from "/firebase-config.js";
+import { auth, db, isConfigured, OperationType, handleFirestoreError, formatAuthError, attachedImages } from "/firebase-client.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

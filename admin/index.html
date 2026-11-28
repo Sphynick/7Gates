@@ -233,7 +233,7 @@ th { color: var(--mute); font-weight: 600; font-size: 12px; }
 <script type="module">
 import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { auth, db, isConfigured, OperationType, handleFirestoreError, formatAuthError, attachedImages } from "/site/firebase-client.js";
+import { auth, db, isConfigured, OperationType, handleFirestoreError, formatAuthError, attachedImages } from "/firebase-client.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

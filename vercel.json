@@ -1,4 +1,10 @@
 {
-  "outputDirectory": "site",
-  "cleanUrls": true
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
+    { "source": "/((?!assets/|images/|site/|firebase-applet-config\\.json|firebase-config\\.js|firebase-client\\.js).*)", "destination": "/index.html" }
+  ]
 }
