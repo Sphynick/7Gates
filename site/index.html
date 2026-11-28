@@ -3,216 +3,1530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7GATES: land and homes</title>
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>7GATES — Architectural Homes &amp; Titled Land</title>
+<meta name="description" content="7GATES is a premier real estate brokerage offering verified titled land and architectural residences across Kenya.">
+<meta property="og:title" content="7GATES — Architectural Homes &amp; Titled Land">
+<meta property="og:description" content="Browse verified plots and architectural residences with end-to-end title due diligence and private viewings.">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = t;
+} catch (e) {}
+</script>
 <style>
-:root{--bg:#FFF7F1;--card:#DEC7BA;--ink:#2D1B12;--mute:#5A3E30;--field:#F9F3EE;--btn:#2D1B12;--btnink:#fff;--star:#B9772E;--sh:0 10px 28px rgba(45,27,18,.13)}
-:root[data-theme=dark]{--bg:#1A110C;--card:#2E2019;--ink:#F3E6DC;--mute:#CDB5A5;--field:#3E2D24;--btn:#DEC7BA;--btnink:#2D1B12;--star:#E0A458;--sh:0 10px 28px rgba(0,0,0,.45)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;transition:background .2s,color .2s}
-a{color:inherit}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-weight:800;margin:0;line-height:1.12}
-h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:12px}
-.sub{text-align:center;color:var(--mute);font-weight:600;max-width:60ch;margin:0 auto 40px}
-section{padding:64px 0}
-button{font:inherit;cursor:pointer}
-.btn{background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-block}
-.btn.sm{padding:9px 18px;font-size:14px}
-.ic{background:none;border:0;color:var(--ink);padding:6px;display:grid;place-items:center}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
-.logo{font-weight:800;font-size:26px;letter-spacing:.02em;text-decoration:none}
-nav{display:flex;gap:34px;font-weight:700}nav a{text-decoration:none}
-.right{display:flex;align-items:center;gap:12px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 0 72px}
-.hero h1{font-size:clamp(44px,7vw,80px);margin-bottom:24px}
-.hero p{color:var(--mute);font-weight:600;max-width:44ch;margin:0 0 32px}
-.hero img,.about img{width:100%;border-radius:28px;display:block;box-shadow:var(--sh)}
-.bar{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:26px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:18px;margin-top:-30px;position:relative}
-input,textarea,select{font:inherit;font-weight:600;color:var(--ink);background:var(--field);border:0;border-radius:10px;padding:14px 16px;width:100%}
-input::placeholder,textarea::placeholder{color:var(--mute)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.about h2{text-align:left}.about p{color:var(--mute);font-weight:600}
-.stats{display:flex;gap:44px;margin-top:28px}.stats b{font-size:40px;font-weight:800;display:block;line-height:1.1}.stats span{color:var(--mute);font-weight:600;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-.lcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
-.lcard .ph{aspect-ratio:4/3;background:center/cover}
-.lcard .b{padding:18px 20px 20px}.lcard h3{font-size:18px;display:flex;gap:8px;align-items:center}.lcard h3 svg{width:18px;height:18px;flex:none;fill:currentColor}
-.lcard .m{color:var(--mute);font-size:14px;font-weight:600;margin:6px 0 14px}
-.lcard .f{display:flex;justify-content:space-between;align-items:center}.lcard .p{font-weight:800;font-size:18px}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
-.why div{background:var(--card);border-radius:20px;padding:26px;box-shadow:var(--sh)}
-.why i{display:grid;place-items:center;width:52px;height:52px;background:var(--field);border-radius:12px;margin-bottom:16px}.why svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.why h3{font-size:18px;margin-bottom:6px}.why p{margin:0;color:var(--mute);font-size:14px;font-weight:600}
-.rev{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--sh)}.rev .s{color:var(--star);letter-spacing:2px;font-size:18px}.rev p{margin:10px 0 14px}.rev b{font-weight:700}
-.center{text-align:center;margin-top:32px}
-.help{text-align:center}.help ul{list-style:none;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;padding:0;margin:0 0 32px;font-weight:700}.help a{text-decoration:none}
-.help form{display:flex;gap:14px;max-width:620px;margin:0 auto;flex-wrap:wrap}.help input{flex:1 1 260px;background:var(--card);box-shadow:var(--sh)}
-footer{background:var(--card);margin-top:40px;padding:56px 0 40px}
-.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}.fg h4{margin:0 0 16px;font-size:18px;font-weight:800}.fg a{display:block;text-decoration:none;font-weight:600;color:var(--mute);margin-bottom:12px}.fg a:hover{color:var(--ink)}.fg p{color:var(--mute);font-weight:700;max-width:26ch}
-.copy{margin-top:32px;color:var(--mute);font-size:14px;font-weight:600}
-.wa{position:fixed;right:20px;bottom:20px;z-index:5;background:var(--btn);color:var(--btnink);border-radius:99px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:var(--sh)}
-.empty{color:var(--mute);grid-column:1/-1;text-align:center}
-dialog{border:0;border-radius:20px;padding:28px;width:min(420px,92vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(26,17,12,.55)}
-dialog h2{font-size:26px;text-align:left}dialog form{display:grid;gap:10px;margin-top:14px}
-.msg{font-size:14px;min-height:20px;margin:0;font-weight:600}.link{background:none;border:0;color:var(--ink);padding:0;text-decoration:underline;font-weight:700}
-.x{float:right;background:none;border:0;font-size:24px;color:var(--ink);line-height:1}.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
-@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.bar{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}nav{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F0EA;
+  --ink: #161614;
+  --mute: #5F5B53;
+  --line: #E5E0D8;
+  --accent: #1E3A2F;
+  --accent-ink: #FFFFFF;
+  --accent-hover: #162B22;
+  --brass: #9A7440;
+  --shadow: 0 1px 2px rgba(22, 22, 20, 0.04), 0 12px 32px rgba(22, 22, 20, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
+  --bg: #0D0E0E;
+  --surface: #161717;
+  --surface-alt: #1D1F1E;
+  --ink: #F3F1EC;
+  --mute: #A7A299;
+  --line: #272827;
+  --accent: #E9E4DA;
+  --accent-ink: #141413;
+  --accent-hover: #FFFFFF;
+  --brass: #D4AF7A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Header — Strict 3-zone Top Bar Contract */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.main-nav a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.main-nav a[aria-current="page"] {
+  border-bottom-color: var(--brass);
+  font-weight: 600;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.user-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.icon-btn:hover { background: var(--surface-alt); }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu-toggle { display: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  font: 600 14px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 42px;
+  transition: background 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn.sm { padding: 9px 16px; min-height: 36px; font-size: 13px; }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn.ghost:hover {
+  background: var(--surface-alt);
+  border-color: var(--mute);
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1.06; }
+h2 { font-size: clamp(1.85rem, 3vw, 2.6rem); line-height: 1.12; }
+h3 { font-size: 1.45rem; line-height: 1.2; }
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brass);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  display: block;
+}
+.lead {
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* Sections & Layout */
+.section { padding: 72px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.section-head .lead { margin-top: 8px; }
+.text-link {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--brass);
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+.text-link:hover { color: var(--brass); }
+
+/* Hero */
+.hero {
+  padding: 56px 0 64px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-copy p {
+  color: var(--mute);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 46ch;
+  margin: 20px 0 32px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.media-frame {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Search Bar */
+.search-strip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+input, select, textarea {
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  width: 100%;
+  min-height: 42px;
+  transition: border-color 160ms ease;
+}
+input::placeholder, textarea::placeholder { color: var(--mute); }
+input:focus, select:focus, textarea:focus { border-color: var(--brass); outline: none; }
+
+/* Property Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--mute);
+}
+.card-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card:hover .card-media img { transform: scale(1.02); }
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.meta-line {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  text-decoration: none;
+  display: block;
+}
+.card-title:hover { color: var(--brass); }
+.card-desc {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 0 0 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.price {
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Split About & Advisory */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-lbl { font-size: 13px; color: var(--mute); font-weight: 500; }
+
+/* Editorial Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.pillar {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brass);
+  display: block;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pillar h3 { font-size: 20px; margin-bottom: 8px; }
+.pillar p { margin: 0; font-size: 14px; color: var(--mute); }
+
+/* Reviews */
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.stars { color: var(--brass); font-size: 15px; letter-spacing: 2px; margin-bottom: 12px; }
+.review-card p { margin: 0 0 18px; font-size: 15px; line-height: 1.65; }
+.review-author { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Page Header & Detail View */
+.page-hero {
+  padding: 48px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+.page-hero h1 { font-size: clamp(2.1rem, 3.6vw, 3.2rem); margin-bottom: 12px; }
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.breadcrumbs a { text-decoration: none; }
+.breadcrumbs a:hover { color: var(--ink); text-decoration: underline; }
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 40px 0 64px;
+}
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  margin: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.spec-item span { display: block; font-size: 12px; color: var(--mute); margin-bottom: 4px; }
+.spec-item b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.checklist { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; font-size: 14px; color: var(--mute); }
+.checklist li::before { content: "✓"; color: var(--brass); font-weight: 700; margin-right: 10px; }
+
+/* Contact Layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  padding: 48px 0 72px;
+  align-items: start;
+}
+.contact-list { display: grid; gap: 20px; margin-top: 28px; }
+.contact-item {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.contact-item span { display: block; font-size: 12px; color: var(--mute); margin-bottom: 4px; }
+.contact-item a, .contact-item b { font-size: 16px; font-weight: 600; text-decoration: none; }
+.contact-item a:hover { color: var(--brass); }
+.form-stack { display: grid; gap: 14px; }
+.field-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.msg { font-size: 14px; min-height: 20px; margin: 4px 0 0; font-weight: 500; color: var(--brass); }
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--mute);
+}
+
+/* Footer */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 56px 0 40px;
+  margin-top: 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 32px;
+}
+.footer-grid h4 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.footer-grid a {
+  display: block;
+  text-decoration: none;
+  color: var(--mute);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.footer-grid a:hover { color: var(--ink); }
+.footer-note { font-size: 14px; color: var(--mute); max-width: 30ch; margin: 12px 0 0; }
+.footer-bottom {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* Dialogs */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  width: min(440px, 92vw);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgba(13, 14, 14, 0.65); }
+dialog h2 { font-size: 28px; margin-bottom: 6px; }
+dialog form { display: grid; gap: 12px; margin-top: 16px; }
+.dialog-close {
+  float: right;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile Nav Drawer */
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 12px 24px 20px;
+  background: var(--bg);
+}
+.mobile-nav[data-open="true"] { display: grid; gap: 8px; }
+.mobile-nav a {
+  text-decoration: none;
+  padding: 10px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 980px) {
+  .hero, .split, .detail-layout, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .grid, .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-strip { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .main-nav { display: none; }
+  .menu-toggle { display: grid; }
+  .grid, .grid.two, .pillars, .search-strip, .stats-row, .footer-grid { grid-template-columns: 1fr; }
+  .user-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="logo" href="#top" id="brand">7GATES</a>
-  <nav><a href="#top">Home</a><a href="#listings">Listings</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
-  <div class="right">
-    <button class="ic" id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" id="tico"></svg></button>
-    <span id="who"></span>
-    <button class="ic" id="acct" aria-label="Sign in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
-    <button class="btn sm" id="signup">Sign up</button>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-mark" href="/" data-link id="brand">7GATES</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/" data-link data-nav="/">Home</a>
+      <a href="/listings" data-link data-nav="/listings">Properties</a>
+      <a href="/about" data-link data-nav="/about">About</a>
+      <a href="/reviews" data-link data-nav="/reviews">Reviews</a>
+      <a href="/contact" data-link data-nav="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" id="tico"></svg></button>
+      <span class="user-label" id="who"></span>
+      <button class="btn sm" id="authbtn" type="button">Sign in</button>
+      <button class="icon-btn menu-toggle" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
+  <nav class="mobile-nav" id="mobnav" aria-label="Mobile" data-open="false">
+    <a href="/" data-link>Home</a>
+    <a href="/listings" data-link>Properties</a>
+    <a href="/about" data-link>About</a>
+    <a href="/reviews" data-link>Reviews</a>
+    <a href="/contact" data-link>Contact</a>
+  </nav>
 </header>
-<div class="hero" id="top">
-  <div><h1>Find Your Land or Dream Home</h1><p>Browse verified plots and houses, and talk to a broker who knows the ground. We reply within a day.</p><a class="btn" href="#listings">Browse listings</a></div>
-  <img src="images/villa-1.jpg" alt="Modern luxury villa with landscaped gardens">
-</div>
-<form class="bar" id="sform">
-  <input id="q" placeholder="Location" aria-label="Location">
-  <select id="ty" aria-label="Type"><option value="all">Type: all</option><option value="land">Land</option><option value="house">House</option></select>
-  <select id="pr" aria-label="Price range"><option value="0-0">Price: any</option><option value="0-5000000">Under 5M</option><option value="5000000-15000000">5M to 15M</option><option value="15000000-0">Over 15M</option></select>
-  <button class="btn">Search</button>
-</form>
 
-<section class="about"><img src="images/villa-5.jpg" alt="Luxury villa with paved driveway">
-  <div><h2>We Help You To Find Your Dream Home</h2><p>From open plots to finished family homes, we guide you through viewings, titles and paperwork until the keys are yours.</p>
-    <div class="stats"><div><b id="s1">0</b><span>Properties listed</span></div><div><b id="s2">0</b><span>Client reviews</span></div><div><b id="s3">-</b><span>Average rating</span></div></div></div>
-</section>
+<main id="app" class="wrap"></main>
 
-<section id="listings"><h2>Our Popular Listings</h2><p class="sub">Land and houses available now.</p><div class="grid" id="grid"></div></section>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-mark" href="/" data-link id="flogo">7GATES</a>
+        <p class="footer-note">Verified residential estates and titled land across Kenya, guided with legal clarity from first viewing to handover.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="/" data-link>Home</a>
+        <a href="/listings" data-link>Properties</a>
+        <a href="/about" data-link>About</a>
+        <a href="/reviews" data-link>Reviews</a>
+        <a href="/contact" data-link>Contact</a>
+      </div>
+      <div>
+        <h4>Advisory Desk</h4>
+        <a id="wa-foot" href="/contact" target="_blank" rel="noopener">WhatsApp Advisory</a>
+        <a id="tel-foot" href="/contact">Call Advisory</a>
+        <a href="/admin">Admin Portal</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <div id="soc"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="copy"></span>
+      <span>Private viewings by appointment</span>
+    </div>
+  </div>
+</footer>
 
-<section><h2>Why Choose Us</h2><p class="sub">Expertise, honesty and personal service on every deal.</p>
-<div class="why">
-<div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><h3>Expert Guidance</h3><p>Local knowledge of every area we list, for a smooth buying experience.</p></div>
-<div><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M15 19l6-6 2 2-6 6h-2z"/></svg></i><h3>Personal Service</h3><p>We adapt to your budget and plans, so your search stays stress-free.</p></div>
-<div><i><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 11h6M9 15h6"/></svg></i><h3>Transparent Process</h3><p>Clear title checks and paperwork, with no hidden steps or fees.</p></div>
-<div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><h3>Responsive Support</h3><p>Reach us on WhatsApp or by phone and get a quick, real answer.</p></div>
-</div></section>
-
-<section id="reviews"><h2>What Our Clients Say</h2><p class="sub">Reviews from people who bought or sold with us.</p>
-<div class="grid" id="rgrid"></div><div class="center"><button class="btn" id="wr">Write a review</button></div></section>
-
-<section class="help" id="contact"><h2>Do You Have Any Questions?<br>Get Help From Us</h2><p class="sub"></p>
-<ul><li><a id="wa2" href="#" target="_blank" rel="noopener">Chat live on WhatsApp</a></li><li><a id="tel" href="#">Call us</a></li></ul>
-<form id="hform"><input id="hemail" type="email" placeholder="Enter your email address..." aria-label="Email address" required><button class="btn">Submit</button></form><p class="msg" id="hmsg" role="status"></p></section>
-</div>
-
-<footer><div class="wrap"><div class="fg">
-  <div><div class="logo" id="flogo">7GATES</div><p>Bringing you closer to your land or home, one viewing at a time.</p></div>
-  <div><h4>Explore</h4><a href="#listings">Listings</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
-  <div><h4>Support</h4><a id="wa3" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="tel2" href="#">Call us</a></div>
-  <div><h4>Our Social</h4><div id="soc"></div></div>
-</div><div class="copy" id="copy"></div></div></footer>
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
-
-<dialog id="auth"><button class="x" data-close aria-label="Close">×</button><h2 id="atitle">Sign in</h2>
-  <form id="aform"><button type="button" class="btn ghost" id="google">Continue with Google</button>
-    <input id="aemail" type="email" placeholder="Email" autocomplete="email" required>
+<dialog id="auth">
+  <button class="dialog-close" data-close type="button" aria-label="Close">×</button>
+  <h2 id="atitle">Sign in</h2>
+  <p class="lead" style="font-size:14px">Access your account to submit verified property reviews.</p>
+  <form id="aform">
+    <button type="button" class="btn ghost" id="google">Continue with Google</button>
+    <input id="aemail" type="email" placeholder="Email address" autocomplete="email" required>
     <input id="apass" type="password" placeholder="Password (6+ characters)" minlength="6" required>
-    <button class="btn" id="asubmit">Sign in with email</button><p class="msg" id="amsg" role="status"></p>
-    <p class="msg"><span id="aalt">New here?</span> <button type="button" class="link" id="atoggle">Create an account</button></p></form></dialog>
-<dialog id="inq"><button class="x" data-close aria-label="Close">×</button><h2 id="ititle">Send an inquiry</h2>
-  <form id="iform"><input id="iname" placeholder="Your name" required><input id="iemail" type="email" placeholder="Email" required><input id="iphone" type="tel" placeholder="Phone (optional)">
-    <textarea id="imsg" rows="4" placeholder="What would you like to know?" required></textarea><button class="btn">Send inquiry</button>
-    <a class="link" id="iwa" href="#" target="_blank" rel="noopener">Or chat on WhatsApp</a><p class="msg" id="imsgout" role="status"></p></form></dialog>
-<dialog id="rev"><button class="x" data-close aria-label="Close">×</button><h2>Write a review</h2>
-  <form id="rform"><input id="rname" placeholder="Your name" required>
-    <select id="rate" aria-label="Rating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select>
-    <textarea id="rtext" rows="4" maxlength="900" placeholder="Tell us about your experience" required></textarea><button class="btn">Submit review</button><p class="msg" id="rmsg" role="status"></p></form></dialog>
+    <button class="btn" id="asubmit" type="submit">Sign in with email</button>
+    <p class="msg" id="amsg" role="status"></p>
+    <p style="margin:4px 0 0;font-size:13px;color:var(--mute)"><span id="aalt">New here?</span> <button type="button" class="link-btn" id="atoggle">Create an account</button></p>
+  </form>
+</dialog>
+
+<dialog id="rev">
+  <button class="dialog-close" data-close type="button" aria-label="Close">×</button>
+  <h2>Write a review</h2>
+  <p class="lead" style="font-size:14px">Share your experience buying or selling with 7GATES.</p>
+  <form id="rform">
+    <input id="rname" placeholder="Your full name" required>
+    <select id="rate" aria-label="Rating">
+      <option value="5">★★★★★ Excellent (5/5)</option>
+      <option value="4">★★★★☆ Very Good (4/5)</option>
+      <option value="3">★★★☆☆ Good (3/5)</option>
+      <option value="2">★★☆☆☆ Fair (2/5)</option>
+      <option value="1">★☆☆☆☆ Poor (1/5)</option>
+    </select>
+    <textarea id="rtext" rows="4" maxlength="900" placeholder="Tell prospective buyers about your viewing and closing experience" required></textarea>
+    <button class="btn" type="submit">Submit review</button>
+    <p class="msg" id="rmsg" role="status"></p>
+  </form>
+</dialog>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,getDocs,addDoc,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {firebaseConfig,brand,social} from "./firebase-config.js";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const demo=firebaseConfig.apiKey.startsWith("YOUR");
-let auth,db,all=[],revs=[],F={t:"all",q:"",lo:0,hi:0},current=null,signup=false;
+import { onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { collection, getDocs, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { brand, social } from "/site/firebase-config.js";
+import { auth, db, isConfigured, OperationType, handleFirestoreError, formatAuthError, attachedImages } from "/site/firebase-client.js";
 
-// theme
-const sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',moon='<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
-const paint=()=>{$("tico").innerHTML=document.documentElement.dataset.theme==="dark"?sun:moon};paint();
-$("theme").onclick=()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}paint();};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (s) => +String(s).replace(/\D/g, "") || 0;
+const demo = !isConfigured;
 
-// brand, contact, social
-const digits=(social.WhatsApp.match(/\d+/g)||[]).join("");
-const waLink=t=>social.WhatsApp+(social.WhatsApp.includes("?")?"&":"?")+"text="+encodeURIComponent(t);
-$("brand").textContent=$("flogo").textContent=brand.name;document.title=brand.name+": land and homes";
-["wa","wa2","wa3"].forEach(i=>$(i).href=waLink("Hi "+brand.name+", I’d like to ask about your land and homes."));
-["tel","tel2"].forEach(i=>{$(i).href="tel:"+brand.phone.replace(/\s/g,"");$(i).textContent="Call "+brand.phone;});
-$("copy").textContent="© "+new Date().getFullYear()+" "+brand.name;
-$("soc").innerHTML=Object.entries(social).map(([n,u])=>`<a href="${esc(u||"#")}" target="_blank" rel="noopener">${n}</a>`).join("");
+let all = [];
+let revs = [];
+let signup = false;
+let loaded = false;
 
-const samples=[{id:"s1",title:"Quarter-acre plot near the highway",type:"land",price:"KES 3,200,000",location:"Kitengela",size:"0.25 acre",imageUrl:"images/land-1.svg"},
- {id:"s2",title:"Four-bedroom family home",type:"house",price:"KES 18,500,000",location:"Runda, Nairobi",size:"4 bed · 3 bath",imageUrl:"images/villa-2.jpg"},
- {id:"s3",title:"Five acres, fenced, with borehole",type:"land",price:"KES 12,000,000",location:"Isinya",size:"5 acres",imageUrl:"images/land-2.svg"}];
-const sampleRev=[{name:"Sample reviewer",rating:5,text:"Placeholder review shown until Firebase is connected."}];
-const num=s=>+String(s).replace(/\D/g,"")||0;
-const pin='<svg viewBox="0 0 24 24"><path d="M12 22s8-6.5 8-12a8 8 0 0 0-16 0c0 5.500 8 12 8 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
+const samples = [
+  {
+    id: "villa-runda-dusk",
+    title: "Five-Bedroom Contemporary Villa",
+    type: "house",
+    status: "active",
+    price: "KES 42,000,000",
+    location: "Runda, Nairobi",
+    size: "5 bed · 5 bath",
+    imageUrl: attachedImages[2],
+    desc: "Double-volume glass living spaces, natural stone cladding, landscaped terrace, and private gated driveway on half an acre."
+  },
+  {
+    id: "estate-karen-gardens",
+    title: "Manicured Half-Acre Residence",
+    type: "land",
+    status: "active",
+    price: "KES 28,500,000",
+    location: "Karen, Nairobi",
+    size: "0.5 acre · Freehold",
+    imageUrl: attachedImages[3],
+    desc: "Ready-to-develop or move-in perimeter-walled estate plot featuring mature palms, cabro paving, and clean freehold title deed."
+  },
+  {
+    id: "residence-kitisuru-twilight",
+    title: "Four-Bedroom Twilight Residence",
+    type: "house",
+    status: "active",
+    price: "KES 34,000,000",
+    location: "Kitisuru, Nairobi",
+    size: "4 bed · 4 bath",
+    imageUrl: attachedImages[4],
+    desc: "Elevated modern family home with expansive upper balcony, architectural exterior lighting, and solar-backed power."
+  },
+  {
+    id: "villa-nyali-tropical",
+    title: "Tropical Landscaped Coastal Villa",
+    type: "house",
+    status: "active",
+    price: "KES 38,000,000",
+    location: "Nyali, Mombasa",
+    size: "5 bed · 4 bath",
+    imageUrl: attachedImages[5],
+    desc: "Minutes from the oceanfront with shaded entertainment portico, manicured tropical gardens, and full staff quarters."
+  }
+];
 
-function render(){
-  const q=F.q.toLowerCase(),rows=all.filter(l=>{const p=num(l.price);return l.status!=="sold"&&(F.t==="all"||l.type===F.t)&&(!q||(l.location+" "+l.title).toLowerCase().includes(q))&&(!F.lo||p>=F.lo)&&(!F.hi||p<=F.hi)});
-  $("grid").innerHTML=rows.length?rows.map(l=>`<article class="lcard"><div class="ph" style="background-image:url('${esc(l.imageUrl||(l.type==="land"?"images/land-3.svg":"images/villa-3.jpg"))}')"></div>
-   <div class="b"><h3>${pin}${esc(l.location)}</h3><div class="m">${esc(l.title)} · ${esc(l.size)}</div>
-   <div class="f"><button class="btn sm" data-id="${esc(l.id)}">Inquire</button><span class="p">${esc(l.price)}</span></div></div></article>`).join(""):`<p class="empty">No listings match yet. Try different filters.</p>`;
-  $("s1").textContent=all.filter(l=>l.status!=="sold").length;
-  $("rgrid").innerHTML=revs.length?revs.map(r=>`<div class="rev"><div class="s" aria-label="${+r.rating} out of 5">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${esc(r.text)}</p><b>${esc(r.name)}</b></div>`).join(""):`<p class="empty">No reviews yet. Be the first to share yours.</p>`;
-  $("s2").textContent=revs.length;$("s3").textContent=revs.length?(revs.reduce((a,r)=>a+r.rating,0)/revs.length).toFixed(1):"-";
+const sampleRev = [
+  {
+    name: "Daniel Kamau",
+    rating: 5,
+    text: "7GATES handled the title search, survey confirmation, and closing schedule in Runda without a single delay."
+  },
+  {
+    name: "Amina Hassan",
+    rating: 5,
+    text: "Clear communication throughout our Karen land purchase. Every document was verified before we committed."
+  }
+];
+
+// Theme toggle
+const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>';
+const moon = '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
+const paintTheme = () => { $("tico").innerHTML = document.documentElement.dataset.theme === "dark" ? sun : moon; };
+paintTheme();
+$("theme").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch (_e) {}
+  paintTheme();
+};
+
+// Mobile menu
+$("menubtn").onclick = () => {
+  const open = $("mobnav").dataset.open === "true";
+  $("mobnav").dataset.open = open ? "false" : "true";
+  $("menubtn").setAttribute("aria-expanded", open ? "false" : "true");
+};
+
+// Brand, contact & footer links (no # links)
+const waLink = (text) => social.WhatsApp + (social.WhatsApp.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(text);
+$("brand").textContent = $("flogo").textContent = brand.name;
+$("wa-foot").href = waLink("Hi " + brand.name + ", I would like to schedule a consultation.");
+$("tel-foot").href = "tel:" + brand.phone.replace(/\s/g, "");
+$("tel-foot").textContent = "Call " + brand.phone;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + brand.name + " Real Estate Brokerage";
+const socialLinks = Object.entries(social).filter(([, url]) => Boolean(url));
+$("soc").innerHTML = socialLinks.length
+  ? socialLinks.map(([name, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`).join("")
+  : `<a href="/contact" data-link>Schedule a viewing</a>`;
+
+// Navigation helpers
+function navigate(to) {
+  $("mobnav").dataset.open = "false";
+  $("menubtn").setAttribute("aria-expanded", "false");
+  const url = new URL(to, window.location.origin);
+  if (url.pathname === window.location.pathname && url.search === window.location.search) {
+    renderRoute();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  history.pushState({}, "", url.pathname + url.search);
+  renderRoute();
+  window.scrollTo(0, 0);
 }
-async function load(){
-  if(demo){all=samples;revs=sampleRev;return render();}
-  const by=(a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
-  try{all=(await getDocs(collection(db,"listings"))).docs.map(d=>({id:d.id,...d.data()})).sort(by);}catch(e){all=[];}
-  try{revs=(await getDocs(query(collection(db,"reviews"),where("approved","==",true)))).docs.map(d=>({id:d.id,...d.data()})).sort(by);}catch(e){revs=[];}
-  render();
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-link]");
+  if (!link) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === "_blank") return;
+  e.preventDefault();
+  navigate(link.getAttribute("href"));
+});
+
+window.addEventListener("popstate", () => renderRoute());
+
+function updateActiveNav(pathname) {
+  document.querySelectorAll(".main-nav a[data-nav]").forEach((a) => {
+    const target = a.getAttribute("data-nav");
+    const active = target === "/" ? pathname === "/" : pathname === target || (target === "/listings" && pathname.startsWith("/listing/"));
+    if (active) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
 }
-$("sform").onsubmit=e=>{e.preventDefault();const [lo,hi]=$("pr").value.split("-").map(Number);F={t:$("ty").value,q:$("q").value,lo,hi};render();$("listings").scrollIntoView();};
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 
-$("grid").onclick=e=>{const b=e.target.closest("[data-id]");if(!b)return;current=all.find(l=>l.id===b.dataset.id);
-  $("ititle").textContent="Ask about “"+current.title+"”";
-  if(auth?.currentUser){$("iemail").value=auth.currentUser.email||"";$("iname").value=auth.currentUser.displayName||"";}
-  $("iwa").href=waLink("Hi "+brand.name+", I’m interested in: "+current.title+" ("+current.location+")");$("imsgout").textContent="";$("inq").showModal();};
-async function send(d,out,ok){if(demo){out.textContent="Connect Firebase in firebase-config.js first.";return false;}
-  try{await addDoc(collection(db,"inquiries"),{phone:"",listingId:"",listingTitle:"",...d,createdAt:serverTimestamp(),handled:false});out.textContent=ok;return true;}
-  catch(e){out.textContent="Couldn’t send. Check your connection and try again.";return false;}}
-$("iform").onsubmit=async e=>{e.preventDefault();if(await send({name:$("iname").value,email:$("iemail").value,phone:$("iphone").value,message:$("imsg").value,listingId:current.id,listingTitle:current.title},$("imsgout"),"Sent. We’ll reply by email soon."))e.target.reset();};
-$("hform").onsubmit=async e=>{e.preventDefault();if(await send({name:"(email only)",email:$("hemail").value,message:"Please contact me."},$("hmsg"),"Thanks. We’ll be in touch soon."))e.target.reset();};
+function activeListings() {
+  return all.filter((l) => l.status !== "sold");
+}
 
-// reviews
-$("wr").onclick=()=>{if(demo||!auth.currentUser){openAuth(false,"Sign in to write a review.");return;}$("rname").value=auth.currentUser.displayName||"";$("rmsg").textContent="";$("rev").showModal();};
-$("rform").onsubmit=async e=>{e.preventDefault();
-  try{await addDoc(collection(db,"reviews"),{name:$("rname").value,rating:+$("rate").value,text:$("rtext").value,uid:auth.currentUser.uid,approved:false,createdAt:serverTimestamp()});
-    $("rmsg").textContent="Thank you. Your review will appear once approved.";e.target.reset();}catch(err){$("rmsg").textContent="Couldn’t submit. Try again.";}};
+function listingImage(l, idx = 0) {
+  if (l?.imageUrl && !String(l.imageUrl).includes("images/")) return l.imageUrl;
+  return attachedImages[(idx + 2) % attachedImages.length];
+}
 
-// auth
-function authMsg(e){const c=e&&e.code||"";const m={"auth/invalid-credential":"Wrong email or password.","auth/email-already-in-use":"That email already has an account. Sign in instead.","auth/unauthorized-domain":"This domain isn’t authorized. Add it in Firebase > Authentication > Settings > Authorized domains.","auth/operation-not-allowed":"This sign-in method isn’t enabled in Firebase > Authentication > Sign-in method.","auth/popup-blocked":"Your browser blocked the Google popup. Allow popups and try again.","auth/popup-closed-by-user":"The Google window was closed before finishing.","auth/cancelled-popup-request":"The Google window was closed before finishing.","auth/api-key-not-valid.-please-pass-a-valid-api-key.":"The Firebase API key in firebase-config.js is invalid.","auth/invalid-api-key":"The Firebase API key in firebase-config.js is invalid.","auth/configuration-not-found":"Authentication isn’t set up for this Firebase project. Click Get started under Authentication.","auth/network-request-failed":"Network problem. Check your connection.","auth/weak-password":"Password must be at least 6 characters."};return (m[c]||"Couldn’t sign in.")+" ["+(c||e&&e.message||"unknown")+"]";}
-function setMode(s){signup=s;$("atitle").textContent=s?"Sign up":"Sign in";$("asubmit").textContent=s?"Create account":"Sign in with email";$("aalt").textContent=s?"Have an account?":"New here?";$("atoggle").textContent=s?"Sign in":"Create an account";}
-function openAuth(s,m=""){setMode(s);$("amsg").textContent=demo?"Connect Firebase in firebase-config.js to enable sign-in.":m;$("auth").showModal();}
-$("acct").onclick=()=>auth?.currentUser?signOut(auth):openAuth(false);
-$("signup").onclick=()=>auth?.currentUser?signOut(auth):openAuth(true);
-$("atoggle").onclick=()=>setMode(!signup);
-$("google").onclick=async()=>{if(demo)return;try{await signInWithPopup(auth,new GoogleAuthProvider());$("auth").close();}catch(e){console.error(e);$("amsg").textContent=authMsg(e);}};
-$("aform").onsubmit=async e=>{e.preventDefault();if(demo)return;
-  try{await (signup?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,$("aemail").value,$("apass").value);$("auth").close();}
-  catch(err){console.error(err);$("amsg").textContent=authMsg(err);}};
-if(!demo){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
-  onAuthStateChanged(auth,u=>{$("who").textContent=u?(u.displayName||u.email):"";$("signup").textContent=u?"Sign out":"Sign up";$("acct").hidden=!!u;});}
-load();
+function cardHTML(l, idx) {
+  const img = listingImage(l, idx);
+  const typeLabel = l.type === "land" ? "Land" : "Residence";
+  return `
+    <article class="card">
+      <a class="card-media" href="/listing/${encodeURIComponent(l.id)}" data-link>
+        <img src="${esc(img)}" alt="${esc(l.title)}" referrerpolicy="no-referrer" loading="lazy">
+      </a>
+      <div class="card-body">
+        <div class="meta-line">
+          <span>${esc(l.location)}</span>
+          <span aria-hidden="true">·</span>
+          <span>${esc(typeLabel)}</span>
+          ${l.size ? `<span aria-hidden="true">·</span><span>${esc(l.size)}</span>` : ""}
+        </div>
+        <a class="card-title" href="/listing/${encodeURIComponent(l.id)}" data-link>${esc(l.title)}</a>
+        ${l.desc ? `<p class="card-desc">${esc(l.desc)}</p>` : ""}
+        <div class="card-foot">
+          <span class="price">${esc(l.price)}</span>
+          <a class="btn sm ghost" href="/listing/${encodeURIComponent(l.id)}" data-link>View details</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderHome() {
+  document.title = brand.name + " — Architectural Homes & Titled Land";
+  const active = activeListings();
+  const featured = active.slice(0, 3);
+  const avg = revs.length ? (revs.reduce((s, r) => s + (+r.rating || 0), 0) / revs.length).toFixed(1) : "5.0";
+  const topReviews = revs.slice(0, 2);
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="kicker">Verified Estates &amp; Titled Land</span>
+        <h1>Architectural Homes and Titled Land</h1>
+        <p>Explore vetted residential villas and freehold plots across Nairobi and the Kenyan coast, backed by title verification and private viewings.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/listings" data-link>Explore properties</a>
+          <a class="btn ghost" href="/contact" data-link>Schedule consultation</a>
+        </div>
+      </div>
+      <div class="media-frame">
+        <img src="${esc(attachedImages[0])}" alt="Modern luxury residence at twilight with landscaped lawn" referrerpolicy="no-referrer">
+      </div>
+    </section>
+
+    <form class="search-strip" id="home-search">
+      <input id="hq" placeholder="Search neighborhood or property title..." aria-label="Location or keyword">
+      <select id="hty" aria-label="Property type">
+        <option value="all">All property types</option>
+        <option value="house">Residences</option>
+        <option value="land">Land plots</option>
+      </select>
+      <select id="hpr" aria-label="Price range">
+        <option value="0-0">Any price range</option>
+        <option value="0-15000000">Up to KES 15M</option>
+        <option value="15000000-35000000">KES 15M to 35M</option>
+        <option value="35000000-0">Above KES 35M</option>
+      </select>
+      <button class="btn" type="submit">Search properties</button>
+    </form>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Curated Portfolio</span>
+          <h2>Featured Residences &amp; Plots</h2>
+          <p class="lead">Inspect active listings with verified ownership records and private viewing availability.</p>
+        </div>
+        <a class="text-link" href="/listings" data-link>View all ${active.length} properties</a>
+      </div>
+      <div class="grid">
+        ${featured.length ? featured.map((l, i) => cardHTML(l, i)).join("") : `<div class="empty-state">No active listings available yet.</div>`}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="split">
+        <div class="media-frame">
+          <img src="${esc(attachedImages[1])}" alt="Modern luxury villa with landscaped driveway and garden lighting" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="kicker">Our Advisory Approach</span>
+          <h2>Guided From Site Inspection to Title Handover</h2>
+          <p class="lead" style="margin-top:14px">Every listing undergoes registry verification, boundary confirmation, and transparent valuation before reaching our portfolio.</p>
+          <div class="stats-row">
+            <div><span class="stat-val tabular">${active.length}</span><span class="stat-lbl">Active listings</span></div>
+            <div><span class="stat-val tabular">${revs.length}</span><span class="stat-lbl">Verified reviews</span></div>
+            <div><span class="stat-val tabular">${avg}</span><span class="stat-lbl">Client rating</span></div>
+          </div>
+          <div style="margin-top:28px">
+            <a class="btn ghost" href="/about" data-link>Read about our process</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Client Perspectives</span>
+          <h2>Trusted by Homebuyers &amp; Landowners</h2>
+        </div>
+        <a class="text-link" href="/reviews" data-link>All client reviews</a>
+      </div>
+      <div class="grid two">
+        ${topReviews.length ? topReviews.map((r) => `
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="${+r.rating} out of 5">${"★".repeat(+r.rating || 5)}${"☆".repeat(5 - (+r.rating || 5))}</div>
+              <p>“${esc(r.text)}”</p>
+            </div>
+            <span class="review-author">${esc(r.name)}</span>
+          </article>
+        `).join("") : `<div class="empty-state">Client reviews will appear here once published.</div>`}
+      </div>
+    </section>
+  `;
+}
+
+function renderListingsPage() {
+  document.title = "Properties — " + brand.name;
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") || "").trim();
+  const type = params.get("type") || "all";
+  const price = params.get("price") || "0-0";
+  const sort = params.get("sort") || "featured";
+  const [lo, hi] = price.split("-").map(Number);
+  const ql = q.toLowerCase();
+
+  let rows = activeListings().filter((l) => {
+    const p = num(l.price);
+    return (type === "all" || l.type === type)
+      && (!ql || `${l.location} ${l.title} ${l.desc || ""}`.toLowerCase().includes(ql))
+      && (!lo || p >= lo)
+      && (!hi || p <= hi);
+  });
+
+  if (sort === "price-asc") rows = [...rows].sort((a, b) => num(a.price) - num(b.price));
+  if (sort === "price-desc") rows = [...rows].sort((a, b) => num(b.price) - num(a.price));
+
+  return `
+    <div class="page-hero">
+      <div class="breadcrumbs"><a href="/" data-link>Home</a><span>/</span><span>Properties</span></div>
+      <h1>Available Properties &amp; Land</h1>
+      <p class="lead">Showing <span class="tabular">${rows.length}</span> verified listing${rows.length === 1 ? "" : "s"} ready for private inspection.</p>
+    </div>
+
+    <div style="padding:28px 0 64px">
+      <form class="search-strip" id="catalog-search" style="grid-template-columns:1.4fr 1fr 1fr 1fr auto">
+        <input id="cq" value="${esc(q)}" placeholder="Filter by location or keyword..." aria-label="Filter by location">
+        <select id="cty" aria-label="Property type">
+          <option value="all" ${type === "all" ? "selected" : ""}>All types</option>
+          <option value="house" ${type === "house" ? "selected" : ""}>Residences</option>
+          <option value="land" ${type === "land" ? "selected" : ""}>Land plots</option>
+        </select>
+        <select id="cpr" aria-label="Price range">
+          <option value="0-0" ${price === "0-0" ? "selected" : ""}>Any price</option>
+          <option value="0-15000000" ${price === "0-15000000" ? "selected" : ""}>Up to KES 15M</option>
+          <option value="15000000-35000000" ${price === "15000000-35000000" ? "selected" : ""}>KES 15M to 35M</option>
+          <option value="35000000-0" ${price === "35000000-0" ? "selected" : ""}>Above KES 35M</option>
+        </select>
+        <select id="csort" aria-label="Sort listings">
+          <option value="featured" ${sort === "featured" ? "selected" : ""}>Sort: Featured</option>
+          <option value="price-asc" ${sort === "price-asc" ? "selected" : ""}>Price: Low to High</option>
+          <option value="price-desc" ${sort === "price-desc" ? "selected" : ""}>Price: High to Low</option>
+        </select>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+
+      <div class="grid">
+        ${rows.length ? rows.map((l, i) => cardHTML(l, i)).join("") : `
+          <div class="empty-state">
+            <p style="margin:0 0 16px">No properties match your current filters.</p>
+            <a class="btn ghost" href="/listings" data-link>Reset filters</a>
+          </div>`}
+      </div>
+    </div>
+  `;
+}
+
+function renderListingDetail(id) {
+  const item = all.find((l) => l.id === id);
+  if (!item) {
+    document.title = "Property Not Found — " + brand.name;
+    return `
+      <div class="page-hero">
+        <div class="breadcrumbs"><a href="/" data-link>Home</a><span>/</span><a href="/listings" data-link>Properties</a></div>
+        <h1>Property Not Found</h1>
+        <p class="lead">This listing may have been sold or removed. Explore our active portfolio below.</p>
+        <div style="margin-top:24px"><a class="btn" href="/listings" data-link>Browse properties</a></div>
+      </div>
+    `;
+  }
+
+  document.title = `${item.title} — ${brand.name}`;
+  const idx = Math.max(0, all.findIndex((l) => l.id === item.id));
+  const img = listingImage(item, idx);
+  const typeLabel = item.type === "land" ? "Land Plot" : "Residence";
+  const statusLabel = item.status === "sold" ? "Sold" : "Available";
+  const related = activeListings().filter((l) => l.id !== item.id).slice(0, 3);
+  const userEmail = auth?.currentUser?.email || "";
+  const userName = auth?.currentUser?.displayName || "";
+
+  return `
+    <div class="page-hero">
+      <div class="breadcrumbs">
+        <a href="/" data-link>Home</a><span>/</span>
+        <a href="/listings" data-link>Properties</a><span>/</span>
+        <span>${esc(item.location)}</span>
+      </div>
+      <h1>${esc(item.title)}</h1>
+      <div class="meta-line" style="margin-top:10px;font-size:15px">
+        <span>${esc(item.location)}</span>
+        <span aria-hidden="true">·</span>
+        <span>${esc(typeLabel)}</span>
+        <span aria-hidden="true">·</span>
+        <span>${esc(statusLabel)}</span>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <div>
+        <div class="media-frame" style="aspect-ratio:16/10">
+          <img src="${esc(img)}" alt="${esc(item.title)}" referrerpolicy="no-referrer">
+        </div>
+        <div class="detail-panel" style="margin-top:24px">
+          <h2>Property Overview</h2>
+          <div class="spec-list">
+            <div class="spec-item"><span>Asking Price</span><b class="tabular">${esc(item.price)}</b></div>
+            <div class="spec-item"><span>Location</span><b>${esc(item.location)}</b></div>
+            <div class="spec-item"><span>Dimensions / Layout</span><b>${esc(item.size || "Upon inquiry")}</b></div>
+            <div class="spec-item"><span>Availability</span><b>${esc(statusLabel)}</b></div>
+          </div>
+          <p class="lead" style="max-width:none">${esc(item.desc || "Private viewing available by appointment. Contact our brokerage desk for title documentation, site survey maps, and valuation details.")}</p>
+          <ul class="checklist">
+            <li>Official title search &amp; ownership verification complete</li>
+            <li>On-site boundary beacon &amp; physical inspection arranged</li>
+            <li>Dedicated legal transfer &amp; completion coordination</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="detail-panel">
+        <span class="kicker">Private Viewing &amp; Dossier</span>
+        <h3>Inquire About This Property</h3>
+        <p class="lead" style="font-size:14px;margin-top:8px">Receive full floorplans, title search abstracts, and viewing slots within one business day.</p>
+        <form class="form-stack" id="detail-inquiry" style="margin-top:20px" data-id="${esc(item.id)}" data-title="${esc(item.title)}">
+          <div>
+            <label class="field-label" for="diname">Full name</label>
+            <input id="diname" value="${esc(userName)}" placeholder="Your name" required>
+          </div>
+          <div>
+            <label class="field-label" for="diemail">Email address</label>
+            <input id="diemail" type="email" value="${esc(userEmail)}" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label class="field-label" for="diphone">Phone number (optional)</label>
+            <input id="diphone" type="tel" placeholder="+254 ...">
+          </div>
+          <div>
+            <label class="field-label" for="dimsg">Message</label>
+            <textarea id="dimsg" rows="4" required>I would like to schedule a viewing for ${esc(item.title)} in ${esc(item.location)}.</textarea>
+          </div>
+          <button class="btn" type="submit">Send inquiry</button>
+          <a class="btn ghost" href="${esc(waLink("Hi " + brand.name + ", I am interested in " + item.title + " (" + item.location + ")."))}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <p class="msg" id="dimsgout" role="status"></p>
+        </form>
+      </aside>
+    </div>
+
+    ${related.length ? `
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <span class="kicker">More Opportunities</span>
+            <h2>Similar Residences &amp; Land</h2>
+          </div>
+          <a class="text-link" href="/listings" data-link>Browse all listings</a>
+        </div>
+        <div class="grid">${related.map((l, i) => cardHTML(l, i)).join("")}</div>
+      </section>
+    ` : ""}
+  `;
+}
+
+function renderAboutPage() {
+  document.title = "About — " + brand.name;
+  const activeCount = activeListings().length;
+  const avg = revs.length ? (revs.reduce((s, r) => s + (+r.rating || 0), 0) / revs.length).toFixed(1) : "5.0";
+
+  return `
+    <div class="page-hero">
+      <div class="breadcrumbs"><a href="/" data-link>Home</a><span>/</span><span>About</span></div>
+      <h1>Precision Brokerage for Land and Architectural Homes</h1>
+      <p class="lead">7GATES represents vetted residential estates and titled parcels across Kenya with disciplined due diligence.</p>
+    </div>
+
+    <section class="section" style="border-top:0">
+      <div class="split">
+        <div class="media-frame">
+          <img src="${esc(attachedImages[1])}" alt="Modern architectural villa represented by 7GATES" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="kicker">Who We Are</span>
+          <h2>Built on Verified Titles and Direct Advisory</h2>
+          <p class="lead" style="margin-top:14px">Acquiring land or a bespoke home requires clarity before commitment. We inspect physical boundaries, audit land registry records, and coordinate conveyancing alongside trusted legal counsel.</p>
+          <div class="stats-row">
+            <div><span class="stat-val tabular">${activeCount}</span><span class="stat-lbl">Current listings</span></div>
+            <div><span class="stat-val tabular">${revs.length}</span><span class="stat-lbl">Client reviews</span></div>
+            <div><span class="stat-val tabular">${avg}</span><span class="stat-lbl">Average rating</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Acquisition Workflow</span>
+          <h2>Four-Stage Buyer Protection</h2>
+        </div>
+        <a class="btn" href="/contact" data-link>Speak with a broker</a>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="pillar-num">01.</span><h3>Physical Inspection</h3><p>Private guided tours covering neighborhood infrastructure, access roads, and utility readiness.</p></div>
+        <div class="pillar"><span class="pillar-num">02.</span><h3>Registry &amp; Title Audit</h3><p>Official land registry searches, beacon verification, and encumbrance clearance before any deposit.</p></div>
+        <div class="pillar"><span class="pillar-num">03.</span><h3>Transparent Valuation</h3><p>Comparable transaction benchmarking and clear fee structures with zero hidden commissions.</p></div>
+        <div class="pillar"><span class="pillar-num">04.</span><h3>Closing &amp; Handover</h3><p>Seamless stamp duty, consent, and transfer coordination until keys and title are in hand.</p></div>
+      </div>
+    </section>
+  `;
+}
+
+function renderReviewsPage() {
+  document.title = "Client Reviews — " + brand.name;
+  const avg = revs.length ? (revs.reduce((s, r) => s + (+r.rating || 0), 0) / revs.length).toFixed(1) : "—";
+
+  return `
+    <div class="page-hero">
+      <div class="breadcrumbs"><a href="/" data-link>Home</a><span>/</span><span>Reviews</span></div>
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <h1>Client Reviews</h1>
+          <p class="lead"><span class="tabular">${revs.length}</span> verified client testimonial${revs.length === 1 ? "" : "s"} · Average rating <span class="tabular">${avg}</span> / 5.0</p>
+        </div>
+        <button class="btn" id="wr-page" type="button">Write a review</button>
+      </div>
+    </div>
+
+    <section class="section" style="border-top:0">
+      <div class="grid two">
+        ${revs.length ? revs.map((r) => `
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="${+r.rating} out of 5">${"★".repeat(+r.rating || 5)}${"☆".repeat(5 - (+r.rating || 5))}</div>
+              <p>“${esc(r.text)}”</p>
+            </div>
+            <span class="review-author">${esc(r.name)}</span>
+          </article>
+        `).join("") : `<div class="empty-state">No published reviews yet. Sign in to be the first to share your experience.</div>`}
+      </div>
+    </section>
+  `;
+}
+
+function renderContactPage() {
+  document.title = "Contact — " + brand.name;
+  const userEmail = auth?.currentUser?.email || "";
+  const userName = auth?.currentUser?.displayName || "";
+
+  return `
+    <div class="page-hero">
+      <div class="breadcrumbs"><a href="/" data-link>Home</a><span>/</span><span>Contact</span></div>
+      <h1>Schedule a Private Consultation</h1>
+      <p class="lead">Speak directly with a 7GATES broker regarding acquisitions, viewings, or listing your property.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <span class="kicker">Direct Channels</span>
+        <h2>Reach Our Advisory Desk</h2>
+        <p class="lead" style="margin-top:10px">We respond to all property and title inquiries within one business day.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span>Telephone</span>
+            <a href="tel:${esc(brand.phone.replace(/\s/g, ""))}">${esc(brand.phone)}</a>
+          </div>
+          <div class="contact-item">
+            <span>WhatsApp Advisory</span>
+            <a href="${esc(waLink("Hi " + brand.name + ", I would like to ask about available properties."))}" target="_blank" rel="noopener">Start live WhatsApp chat</a>
+          </div>
+          <div class="contact-item">
+            <span>Coverage</span>
+            <b>Nairobi Estates, Kiambu, Kajiado &amp; Kenyan Coast</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel">
+        <span class="kicker">Send a Message</span>
+        <h3>Request a Callback or Viewing</h3>
+        <form class="form-stack" id="contact-form" style="margin-top:18px">
+          <div>
+            <label class="field-label" for="cname">Full name</label>
+            <input id="cname" value="${esc(userName)}" placeholder="Your name" required>
+          </div>
+          <div>
+            <label class="field-label" for="cemail">Email address</label>
+            <input id="cemail" type="email" value="${esc(userEmail)}" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label class="field-label" for="cphone">Phone number (optional)</label>
+            <input id="cphone" type="tel" placeholder="+254 ...">
+          </div>
+          <div>
+            <label class="field-label" for="cmsg">How can we help?</label>
+            <textarea id="cmsg" rows="4" placeholder="Tell us the location, budget, or property you are looking for" required></textarea>
+          </div>
+          <button class="btn" type="submit">Submit inquiry</button>
+          <p class="msg" id="cmsgout" role="status"></p>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+async function sendInquiry(payload, statusEl, okText) {
+  if (demo) {
+    statusEl.textContent = "Connect Firebase first to submit inquiries.";
+    return false;
+  }
+  try {
+    await addDoc(collection(db, "inquiries"), {
+      phone: "",
+      listingId: "",
+      listingTitle: "",
+      ...payload,
+      createdAt: serverTimestamp(),
+      handled: false
+    });
+    statusEl.textContent = okText;
+    return true;
+  } catch (err) {
+    statusEl.textContent = "Couldn’t send right now. Please try again or reach us on WhatsApp.";
+    try { handleFirestoreError(err, OperationType.CREATE, "inquiries"); } catch (_e) {}
+    return false;
+  }
+}
+
+function bindPageHandlers() {
+  const hs = $("home-search");
+  if (hs) {
+    hs.onsubmit = (e) => {
+      e.preventDefault();
+      const qs = new URLSearchParams();
+      if ($("hq").value.trim()) qs.set("q", $("hq").value.trim());
+      if ($("hty").value !== "all") qs.set("type", $("hty").value);
+      if ($("hpr").value !== "0-0") qs.set("price", $("hpr").value);
+      const qStr = qs.toString();
+      navigate("/listings" + (qStr ? "?" + qStr : ""));
+    };
+  }
+
+  const cs = $("catalog-search");
+  if (cs) {
+    cs.onsubmit = (e) => {
+      e.preventDefault();
+      const qs = new URLSearchParams();
+      if ($("cq").value.trim()) qs.set("q", $("cq").value.trim());
+      if ($("cty").value !== "all") qs.set("type", $("cty").value);
+      if ($("cpr").value !== "0-0") qs.set("price", $("cpr").value);
+      if ($("csort").value !== "featured") qs.set("sort", $("csort").value);
+      const qStr = qs.toString();
+      navigate("/listings" + (qStr ? "?" + qStr : ""));
+    };
+  }
+
+  const di = $("detail-inquiry");
+  if (di) {
+    di.onsubmit = async (e) => {
+      e.preventDefault();
+      const ok = await sendInquiry({
+        name: $("diname").value.trim(),
+        email: $("diemail").value.trim(),
+        phone: $("diphone").value.trim(),
+        message: $("dimsg").value.trim(),
+        listingId: di.dataset.id,
+        listingTitle: di.dataset.title
+      }, $("dimsgout"), "Inquiry received. A broker will respond within one business day.");
+      if (ok) di.reset();
+    };
+  }
+
+  const cf = $("contact-form");
+  if (cf) {
+    cf.onsubmit = async (e) => {
+      e.preventDefault();
+      const ok = await sendInquiry({
+        name: $("cname").value.trim(),
+        email: $("cemail").value.trim(),
+        phone: $("cphone").value.trim(),
+        message: $("cmsg").value.trim()
+      }, $("cmsgout"), "Thank you. Your inquiry has been sent to our advisory team.");
+      if (ok) cf.reset();
+    };
+  }
+
+  const wr = $("wr-page");
+  if (wr) {
+    wr.onclick = () => {
+      if (demo || !auth?.currentUser) {
+        openAuth(false, "Sign in to write a review.");
+        return;
+      }
+      if (!auth.currentUser.emailVerified) {
+        openAuth(false, "Please verify your email address (or sign in with Google) before submitting a review.");
+        return;
+      }
+      $("rname").value = auth.currentUser.displayName || "";
+      $("rmsg").textContent = "";
+      $("rev").showModal();
+    };
+  }
+}
+
+function renderRoute() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  updateActiveNav(path);
+
+  if (!loaded) {
+    $("app").innerHTML = `<div class="section"><p class="lead">Loading portfolio...</p></div>`;
+    return;
+  }
+
+  if (path === "/" || path === "/site") {
+    $("app").innerHTML = renderHome();
+  } else if (path === "/listings") {
+    $("app").innerHTML = renderListingsPage();
+  } else if (path.startsWith("/listing/")) {
+    const id = decodeURIComponent(path.slice("/listing/".length));
+    $("app").innerHTML = renderListingDetail(id);
+  } else if (path === "/about") {
+    $("app").innerHTML = renderAboutPage();
+  } else if (path === "/reviews") {
+    $("app").innerHTML = renderReviewsPage();
+  } else if (path === "/contact") {
+    $("app").innerHTML = renderContactPage();
+  } else {
+    $("app").innerHTML = renderHome();
+  }
+  bindPageHandlers();
+}
+
+// Dialog close controls
+document.querySelectorAll("[data-close]").forEach((b) => {
+  b.onclick = () => b.closest("dialog").close();
+});
+
+// Reviews submission
+$("rform").onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await addDoc(collection(db, "reviews"), {
+      name: $("rname").value.trim(),
+      rating: +$("rate").value,
+      text: $("rtext").value.trim(),
+      uid: auth.currentUser.uid,
+      approved: false,
+      createdAt: serverTimestamp()
+    });
+    $("rmsg").textContent = "Thank you. Your review will appear once approved by an admin.";
+    e.target.reset();
+  } catch (err) {
+    $("rmsg").textContent = "Couldn’t submit your review. Please try again.";
+    try { handleFirestoreError(err, OperationType.CREATE, "reviews"); } catch (_e) {}
+  }
+};
+
+// Auth dialog & state
+function setMode(s) {
+  signup = s;
+  $("atitle").textContent = s ? "Create account" : "Sign in";
+  $("asubmit").textContent = s ? "Create account" : "Sign in with email";
+  $("aalt").textContent = s ? "Already have an account?" : "New here?";
+  $("atoggle").textContent = s ? "Sign in" : "Create an account";
+}
+function openAuth(s, msg = "") {
+  setMode(s);
+  $("amsg").textContent = demo ? "Firebase is not configured yet." : msg;
+  $("auth").showModal();
+}
+$("authbtn").onclick = () => (auth?.currentUser ? signOut(auth) : openAuth(false));
+$("atoggle").onclick = () => setMode(!signup);
+$("google").onclick = async () => {
+  if (demo) return;
+  $("amsg").textContent = "";
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    $("auth").close();
+  } catch (err) {
+    $("amsg").textContent = formatAuthError(err);
+  }
+};
+$("aform").onsubmit = async (e) => {
+  e.preventDefault();
+  if (demo) return;
+  $("amsg").textContent = "";
+  try {
+    if (signup) {
+      const cred = await createUserWithEmailAndPassword(auth, $("aemail").value.trim(), $("apass").value);
+      try { await sendEmailVerification(cred.user); } catch (_e) {}
+    } else {
+      await signInWithEmailAndPassword(auth, $("aemail").value.trim(), $("apass").value);
+    }
+    $("auth").close();
+  } catch (err) {
+    $("amsg").textContent = formatAuthError(err);
+  }
+};
+
+if (!demo) {
+  onAuthStateChanged(auth, (u) => {
+    $("who").textContent = u ? (u.displayName || u.email) : "";
+    $("authbtn").textContent = u ? "Sign out" : "Sign in";
+  });
+}
+
+async function loadData() {
+  if (demo) {
+    all = samples;
+    revs = sampleRev;
+    loaded = true;
+    renderRoute();
+    return;
+  }
+  const byTime = (a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
+  try {
+    const snap = await getDocs(collection(db, "listings"));
+    const live = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byTime);
+    all = live.length ? live : samples;
+  } catch (err) {
+    all = samples;
+    try { handleFirestoreError(err, OperationType.LIST, "listings"); } catch (_e) {}
+  }
+  try {
+    const rsnap = await getDocs(query(collection(db, "reviews"), where("approved", "==", true)));
+    const liveRevs = rsnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byTime);
+    revs = liveRevs.length ? liveRevs : sampleRev;
+  } catch (err) {
+    revs = sampleRev;
+    try { handleFirestoreError(err, OperationType.LIST, "reviews"); } catch (_e) {}
+  }
+  loaded = true;
+  renderRoute();
+}
+
+renderRoute();
+loadData();
 </script>
 </body>
 </html>

@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "Listing": {
+      "title": "Listing",
+      "description": "A real estate property listing (land plot or house) managed by 7GATES admins.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Headline title of the property listing."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["land", "house"],
+          "description": "Property category."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "sold"],
+          "description": "Availability status of the listing."
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Formatted display price (e.g. KES 3,200,000)."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "description": "Neighborhood or city location."
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Plot size or bedroom/bathroom summary."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Image path or URL for the property photo."
+        },
+        "desc": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Detailed property description."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the listing was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the listing was last updated."
+        }
+      },
+      "required": ["title", "type", "status", "price", "location", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A prospective buyer inquiry submitted from a listing or the contact section.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Inquirer full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Inquirer email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional phone number."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Inquiry message body."
+        },
+        "listingId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional ID of the inquired listing."
+        },
+        "listingTitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional title of the inquired listing."
+        },
+        "handled": {
+          "type": "boolean",
+          "description": "Whether an admin has handled the inquiry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        }
+      },
+      "required": ["name", "email", "message", "handled", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A client testimonial pending admin approval before public display.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Reviewer display name."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Review text content."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the authenticated reviewer."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Moderation status; must start as false and can only be toggled by an admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was submitted."
+        }
+      },
+      "required": ["name", "rating", "text", "uid", "approved", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin role grant document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified admin email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Publicly readable real estate listings; writable only by verified admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Publicly submittable buyer inquiries containing PII; readable/updatable/deletable only by admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Client reviews; only approved reviews are publicly readable, authenticated verified users can create unapproved reviews, admins moderate."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin authorization registry; strictly read/write restricted to bootstrapped admins."
+    }
+  }
+}
